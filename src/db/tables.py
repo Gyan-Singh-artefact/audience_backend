@@ -430,18 +430,13 @@ class AudienceReports(PostgresTable):
 ) -> Dict[Text, Dict[Text, Text]] | None:
         query = f"SELECT report FROM {self.table} WHERE user_id='{user_id}' AND report_id='{report_id}';"
         
-        print(f"\n=== DEBUG get_report ===")
-        print(f"Table name: {self.table}")
-        print(f"Query: {query}")
         
         results = await self.client.run_query(
             query=query,
             _return=True,
         )
         
-        print(f"Results: {results}")
-        print(f"Results count: {len(results) if results else 0}")
-        
+ 
         return results[0].get("report") if results else None
 
     # Get report by user
@@ -488,12 +483,6 @@ class AudienceReports(PostgresTable):
     async def get_report_segments(self, user_id: Text, report_id: Text) -> List[Text] | None:
         results = await self.get_report(user_id, report_id)
         
-        # Add these debug lines
-        import json
-        print(f"\n=== DEBUG get_report_segments ===")
-        print(f"user_id: {user_id}, report_id: {report_id}")
-        print(f"results type: {type(results)}")
-        print(f"results: {json.dumps(results, indent=2) if results else None}")
         
         if not results:
             print("No results - returning None")

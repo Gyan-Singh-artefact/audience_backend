@@ -239,15 +239,12 @@ Example:
         
         user_id = "default" if "default" in report_id.lower() else user_id
         
-        print(f"\n=== DEBUG get_segments ===")
-        print(f"Calling get_report_segments with user_id={user_id}, report_id={report_id}")
-        
+
         segments = await self.reports_table.get_report_segments(
             user_id=user_id, report_id=report_id
         )
         
-        print(f"Received segments: {segments}")
-        print(f"Segments type: {type(segments)}")
+
         
         if not segments:
             print("No segments found - returning empty string")

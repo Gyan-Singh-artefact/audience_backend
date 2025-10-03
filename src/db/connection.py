@@ -15,7 +15,6 @@ class PostgresClient:
         """Initialize the database client with a connection string."""
         self.database = database
         self.conn = connection
-        print(database,connection)
 
     @classmethod
     async def connect(cls, database: Text) -> "PostgresClient":
